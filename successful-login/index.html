@@ -5,34 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Signed in — OffPrism</title>
 <meta name="description" content="OffPrism is a free Minecraft launcher with offline, Ely.by and authlib-injector accounts. A fork of Prism Launcher.">
-<meta name="theme-color" content="#09090b">
+<meta name="theme-color" content="#111214">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Signed in — OffPrism">
-<meta property="og:description" content="A Minecraft launcher with offline, Ely.by and authlib-injector accounts. Mods and modpacks in one click.">
-<meta property="og:image" content="https://offprism.github.io/assets/launcher-en.png">
+<meta property="og:description" content="A Minecraft launcher with offline, Ely.by and authlib-injector accounts. Based on Prism Launcher.">
+<meta property="og:image" content="https://offprism.github.io/assets/glass-launcher.jpg">
 <link rel="icon" href="/favicon.ico">
-<link rel="alternate" hreflang="en" href="https://offprism.github.io/successful-login/">
-<link rel="alternate" hreflang="ru" href="https://offprism.github.io/ru/successful-login/">
 <link rel="alternate" type="application/atom+xml" title="OffPrism news" href="/feed/feed.xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
 <header class="site-header">
   <div class="container">
     <a class="brand" href="/"><img src="/assets/logo.png" alt="">OffPrism</a>
-    <nav class="nav">
+    <button type="button" class="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav class="nav" id="navigation">
       <a href="/#features" data-nav="features">Features</a>
-      <a href="/download/" data-nav="download">Download</a>
       <a href="/news/" data-nav="news">News</a>
       <a href="/about/" data-nav="about">About</a>
-      <a href="https://github.com/offprism/launcher">GitHub</a>
+      <a class="mobile-download" href="/download/" data-nav="download">Download</a>
+      <a class='mobile-github' href='https://github.com/offprism/launcher'>GitHub</a>
     </nav>
     <div class="header-right">
-      <div class="lang"><a class="on" href="/successful-login/">EN</a><a href="/ru/successful-login/" hreflang="ru">RU</a></div>
       <a class="btn btn-primary btn-sm" href="/download/">Download</a>
+      <a class="btn btn-secondary btn-sm" href="https://github.com/offprism/launcher">GitHub</a>
     </div>
   </div>
 </header>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1100" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="glass" x1=".28" y1=".1" x2=".95" y2=".6">
+      <stop stop-color="#293446" stop-opacity="0"/>
+      <stop offset=".65" stop-color="#637893" stop-opacity=".24"/>
+      <stop offset=".94" stop-color="#a1bbd9" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#b9d1ef" stop-opacity=".07"/>
+    </linearGradient>
+    <linearGradient id="side" x1="0" x2="1" y1=".7" y2=".1">
+      <stop stop-color="#14171d" stop-opacity="0"/>
+      <stop offset=".65" stop-color="#0b1017" stop-opacity=".78"/>
+      <stop offset="1" stop-color="#596a80" stop-opacity=".46"/>
+    </linearGradient>
+    <linearGradient id="edge" x1=".1" y1=".8" x2="1" y2="0">
+      <stop stop-color="#98b9e8" stop-opacity="0"/>
+      <stop offset=".8" stop-color="#c5e0ff" stop-opacity=".54"/>
+      <stop offset="1" stop-color="#8199be" stop-opacity=".08"/>
+    </linearGradient>
+    <pattern id="ribs" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(58)">
+      <path d="M0 0V7" stroke="#cfdef7" stroke-opacity=".22"/>
+    </pattern>
+    <g id="facet">
+      <path d="M0 620 710 0 520 350Z" fill="url(#glass)"/>
+      <path d="M0 620 520 350 900 440Z" fill="url(#side)"/>
+      <path d="M710 0 520 350 900 440Z" fill="url(#glass)"/>
+      <path d="M710 0 520 350 900 440Z" fill="url(#ribs)"/>
+      <path d="M0 620 710 0 520 350 0 620M520 350 900 440" stroke="url(#edge)" fill="none"/>
+    </g>
+  </defs>
+  <use href="#facet" transform="translate(1010 -92)"/>
+  <use href="#facet" transform="translate(1150 196) rotate(9)" opacity=".52"/>
+  <use href="#facet" transform="translate(485 968) rotate(180) scale(.82 .74)" opacity=".88"/>
+  <use href="#facet" transform="translate(365 1070) rotate(190) scale(.9 .82)" opacity=".42"/>
+</svg>

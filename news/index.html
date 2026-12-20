@@ -5,59 +5,94 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>News — OffPrism</title>
 <meta name="description" content="OffPrism is a free Minecraft launcher with offline, Ely.by and authlib-injector accounts. A fork of Prism Launcher.">
-<meta name="theme-color" content="#09090b">
+<meta name="theme-color" content="#111214">
 <meta property="og:type" content="website">
 <meta property="og:title" content="News — OffPrism">
-<meta property="og:description" content="A Minecraft launcher with offline, Ely.by and authlib-injector accounts. Mods and modpacks in one click.">
-<meta property="og:image" content="https://offprism.github.io/assets/launcher-en.png">
+<meta property="og:description" content="A Minecraft launcher with offline, Ely.by and authlib-injector accounts. Based on Prism Launcher.">
+<meta property="og:image" content="https://offprism.github.io/assets/glass-launcher.jpg">
 <link rel="icon" href="/favicon.ico">
-<link rel="alternate" hreflang="en" href="https://offprism.github.io/news/">
-<link rel="alternate" hreflang="ru" href="https://offprism.github.io/ru/news/">
 <link rel="alternate" type="application/atom+xml" title="OffPrism news" href="/feed/feed.xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
 <header class="site-header">
   <div class="container">
     <a class="brand" href="/"><img src="/assets/logo.png" alt="">OffPrism</a>
-    <nav class="nav">
+    <button type="button" class="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav class="nav" id="navigation">
       <a href="/#features" data-nav="features">Features</a>
-      <a href="/download/" data-nav="download">Download</a>
       <a href="/news/" data-nav="news" class="active">News</a>
       <a href="/about/" data-nav="about">About</a>
-      <a href="https://github.com/offprism/launcher">GitHub</a>
+      <a class="mobile-download" href="/download/" data-nav="download">Download</a>
+      <a class='mobile-github' href='https://github.com/offprism/launcher'>GitHub</a>
     </nav>
     <div class="header-right">
-      <div class="lang"><a class="on" href="/news/">EN</a><a href="/ru/news/" hreflang="ru">RU</a></div>
       <a class="btn btn-primary btn-sm" href="/download/">Download</a>
+      <a class="btn btn-secondary btn-sm" href="https://github.com/offprism/launcher">GitHub</a>
     </div>
   </div>
 </header>
 <main>
-<div class="page-hero">
-  <div class="hero-grid"></div>
-  <div class="container">
-    <span class="kicker">News</span>
-    <h1>What's new</h1>
-    <p>Releases and changes. The same news shows up in the launcher · <a href="/feed/feed.xml">RSS</a></p>
+<div class="news-page container">
+  <svg width="0" height="0" aria-hidden="true">
+    <symbol id="calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+      <rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/>
+    </symbol>
+    <symbol id="tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+      <path d="M3 4a1 1 0 0 1 1-1h8l10 10-9 9L3 12z"/><circle cx="8" cy="8" r="1.3"/>
+    </symbol>
+  </svg>
+  <div class="news-panel">
+    <h1>News</h1>
+    <p>Read OffPrism release notes here, select <strong>More News</strong> in the launcher or subscribe to the <a href="/feed/feed.xml">Atom feed</a>.</p>
+    <div class="topics" role="group" aria-label="Filter by topic" hidden>
+      <button type="button" class="topic" aria-pressed="true">All</button>
+      <button type="button" class="topic" aria-pressed="false">Accounts</button>
+      <button type="button" class="topic" aria-pressed="false">Appearance</button>
+      <button type="button" class="topic" aria-pressed="false">Localization</button>
+      <button type="button" class="topic" aria-pressed="false">Updates</button>
+    </div>
   </div>
-</div>
-<div class="page-body">
-  <div class="container news-list">
-    <a class="news-item" href="/news/release-1.0.1/">
-      <time datetime="2026-10-12">Oct 12, 2026</time>
-      <div><h3>OffPrism Piano v1.0.1</h3><p>The Glass theme no longer glitches, and the launcher now shows OffPrism news instead of Prism Launcher's.</p></div>
-      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-    </a>
-    <a class="news-item" href="/news/release-1.0.0/">
-      <time datetime="2026-10-12">Oct 12, 2026</time>
-      <div><h3>OffPrism Piano v1.0.0 — the first release</h3><p>Offline, Ely.by and authlib-injector accounts with skins in game, the Glass theme, auto-updates and builds for every platform.</p></div>
-      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-    </a>
-  </div>
+  <section class="news-panel" id="latest">
+    <h2>Latest</h2>
+    <div>
+      <article class="news-card" data-topics="Localization Updates">
+        <div class="news-meta">
+          <time datetime="2026-10-15"><svg aria-hidden="true"><use href="#calendar"/></svg>October 15, 2026</time>
+          <span><svg aria-hidden="true"><use href="#tag"/></svg>v1.0.2</span>
+        </div>
+        <h3><a href="/news/release-1.0.2/">OffPrism Piano 1.0.2</a></h3>
+        <p>Russian translations for account dialogs and the Glass theme, plus signed updates for macOS.</p>
+        <div class="article-tags"><span class="topic">Release</span><span class="topic">Localization</span><span class="topic">Updates</span></div>
+      </article>
+    </div>
+  </section>
+  <section class="news-panel" id="posts">
+    <h2>All Posts</h2>
+    <div class="news-grid">
+      <article class="news-card" data-topics="Appearance Updates">
+        <div class="news-meta">
+          <time datetime="2026-10-12"><svg aria-hidden="true"><use href="#calendar"/></svg>October 12, 2026</time>
+          <span><svg aria-hidden="true"><use href="#tag"/></svg>v1.0.1</span>
+        </div>
+        <h3><a href="/news/release-1.0.1/">OffPrism Piano 1.0.1</a></h3>
+        <p>A fix for overlapping settings in the Glass theme. The launcher now shows OffPrism news.</p>
+        <div class="article-tags"><span class="topic">Release</span><span class="topic">Appearance</span><span class="topic">Updates</span></div>
+      </article>
+      <article class="news-card" data-topics="Accounts Appearance">
+        <div class="news-meta">
+          <time datetime="2026-10-12"><svg aria-hidden="true"><use href="#calendar"/></svg>October 12, 2026</time>
+          <span><svg aria-hidden="true"><use href="#tag"/></svg>v1.0.0</span>
+        </div>
+        <h3><a href="/news/release-1.0.0/">Introducing OffPrism Piano 1.0.0</a></h3>
+        <p>Our first release adds offline profiles, Ely.by and authlib-injector accounts to Prism Launcher.</p>
+        <div class="article-tags"><span class="topic">Release</span><span class="topic">Accounts</span><span class="topic">Appearance</span></div>
+      </article>
+    </div>
+  </section>
 </div>
 </main>
 <footer class="site-footer">

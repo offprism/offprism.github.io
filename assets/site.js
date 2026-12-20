@@ -1,8 +1,99 @@
-// Fills download links, sizes and the version label from the latest GitHub release.
 (function () {
-  var REPO = "offprism/launcher";
-  var FALLBACK = "https://github.com/" + REPO + "/releases/latest";
-  var ru = document.documentElement.lang === "ru";
+  var menu = document.querySelector(".menu");
+  var header = document.querySelector(".site-header");
+  function closeMenu() { menu.setAttribute("aria-expanded", "false"); }
+  menu.addEventListener("click", function () {
+    menu.setAttribute("aria-expanded", menu.getAttribute("aria-expanded") !== "true");
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+      closeMenu();
+      menu.focus();
+    }
+  });
+  document.addEventListener("click", function (event) {
+    if (!menu.contains(event.target)) closeMenu();
+  });
+  header.addEventListener("focusout", function (event) {
+    if (!header.contains(event.relatedTarget)) closeMenu();
+  });
+
+  var topics = document.querySelector(".topics");
+  if (topics) {
+    var cards = Array.from(document.querySelectorAll(".news-card"));
+    var latest = document.getElementById("latest");
+    var posts = document.getElementById("posts");
+    topics.hidden = false;
+    topics.addEventListener("click", function (event) {
+      var selected = event.target.closest("button");
+      if (!selected) return;
+      var topic = selected.textContent;
+      topics.querySelectorAll("button").forEach(function (button) {
+        button.setAttribute("aria-pressed", button === selected);
+      });
+      var matching = cards.filter(function (card) {
+        return topic === "All" || card.dataset.topics.split(" ").includes(topic);
+      });
+      latest.querySelector("div").replaceChildren(...matching.slice(0, 1));
+      posts.querySelector(".news-grid").replaceChildren(...matching.slice(1));
+      latest.hidden = !matching.length;
+      posts.hidden = matching.length < 2;
+      posts.querySelector("h2").textContent = topic === "All" ? "All Posts" : "Earlier Posts";
+    });
+  }
+
+  // Keep the original file link available for new tabs and no-script browsers.
+  document.querySelectorAll("a.preview").forEach(function (link) {
+    link.addEventListener("click", function (event) {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      var viewer = document.createElement("dialog");
+      if (!viewer.showModal) return;
+      event.preventDefault();
+      viewer.className = "image-viewer";
+      viewer.setAttribute("aria-label", link.querySelector("img").alt);
+      var close = document.createElement("button");
+      close.className = "btn btn-primary btn-sm";
+      close.textContent = "Close ×";
+      var image = link.querySelector("img").cloneNode();
+      image.loading = "eager";
+      viewer.append(close, image);
+      viewer.addEventListener("click", function () { viewer.close(); });
+      viewer.addEventListener("close", function () { viewer.remove(); });
+      document.body.append(viewer);
+      viewer.showModal();
+    });
+  });
+
+  // Keep the platform picker available even when the OS is known.
+  function detectPlatform() {
+    var ua = navigator.userAgent;
+    var platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+    if (/Android|iPhone|iPad|iPod/i.test(ua) || (/Mac/i.test(platform) && navigator.maxTouchPoints > 1)) return "";
+    if (/Win/i.test(platform) || /Windows/i.test(ua)) return "windows";
+    if (/Mac/i.test(platform) || /Mac OS/i.test(ua)) return "macos";
+    if (/Linux/i.test(platform) || /Linux/i.test(ua)) return "linux";
+    return "";
+  }
+
+  function followLegacyLink() {
+    if (!/^#(windows(-arm)?|macos|linux)$/.test(location.hash)) return;
+    var legacy = location.hash.slice(1).replace("-arm", "");
+    location.replace("/download/" + legacy + "/" + location.search + location.hash);
+  }
+  if (document.getElementById("platforms")) {
+    window.addEventListener("hashchange", followLegacyLink);
+    followLegacyLink();
+  }
+
+  var platform = detectPlatform();
+  if (platform) {
+    document.querySelectorAll('a[href="/download/"]:not([data-all-platforms])').forEach(function (link) {
+      link.href = "/download/" + platform + "/";
+    });
+  }
+
+  var links = document.querySelectorAll("[data-asset]");
+  if (!links.length) return;
 
   var patterns = {
     "win-setup": /^OffPrism-Windows-MSVC-Setup-.*\.exe$/,
@@ -16,84 +107,29 @@
     "source": /^OffPrism-\d.*\.tar\.gz$/
   };
 
-  var text = ru ? {
-    names: { win: "Windows", winarm: "Windows на ARM", mac: "macOS", linux: "Linux" },
-    notes: {
-      win: "Установщик для Windows 10 и 11 (x64)",
-      winarm: "Установщик для Windows на ARM64",
-      mac: "Образ диска для Intel и Apple Silicon",
-      linux: "AppImage — запускается в любом дистрибутиве"
-    },
-    mb: " МБ"
-  } : {
-    names: { win: "Windows", winarm: "Windows on ARM", mac: "macOS", linux: "Linux" },
-    notes: {
-      win: "Installer for Windows 10 and 11 (x64)",
-      winarm: "Installer for Windows on ARM64",
-      mac: "Disk image for Intel and Apple Silicon",
-      linux: "AppImage — runs on any distribution"
-    },
-    mb: " MB"
-  };
-
-  function detectOs() {
-    var ua = navigator.userAgent || "";
-    var platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
-    if (/Android|iPhone|iPad/i.test(ua)) return "";
-    if (/Win/i.test(platform) || /Windows/i.test(ua)) return /ARM|aarch64/i.test(ua) ? "winarm" : "win";
-    if (/Mac/i.test(platform) || /Mac OS/i.test(ua)) return "mac";
-    if (/Linux|X11/i.test(platform) || /Linux/i.test(ua)) return "linux";
-    return "";
-  }
-
-  var os = detectOs();
-  var primaryKey = { win: "win-setup", winarm: "winarm-setup", mac: "mac-dmg", linux: "linux-appimage" }[os];
-
-  if (os) {
-    document.querySelectorAll("[data-os-name]").forEach(function (el) { el.textContent = text.names[os]; });
-  }
-
-  var main = document.getElementById("recommended");
-  if (main && os) {
-    main.hidden = false;
-    var icon = document.querySelector("[data-os-svg='" + os + "']");
-    var slot = main.querySelector("[data-main-icon]");
-    if (icon && slot) slot.appendChild(icon.cloneNode(true));
-    var note = main.querySelector("[data-main-note]");
-    if (note) note.textContent = text.notes[os];
-  }
-
-  function sizeLabel(bytes) {
-    var n = (bytes / 1024 / 1024).toFixed(1);
-    return (ru ? n.replace(".", ",") : n) + text.mb;
-  }
-
-  fetch("https://api.github.com/repos/" + REPO + "/releases/latest")
-    .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
-    .then(function (release) {
-      var found = {};
-      (release.assets || []).forEach(function (asset) {
-        Object.keys(patterns).forEach(function (key) {
-          if (patterns[key].test(asset.name)) found[key] = asset;
-        });
-      });
-      document.querySelectorAll("[data-asset]").forEach(function (el) {
-        var asset = found[el.getAttribute("data-asset")];
-        if (!asset) { el.href = FALLBACK; return; }
-        el.href = asset.browser_download_url;
-        var small = el.querySelector("small");
-        if (small) small.textContent = small.textContent + " · " + sizeLabel(asset.size);
-      });
-      document.querySelectorAll("[data-primary-download]").forEach(function (el) {
-        if (primaryKey && found[primaryKey]) el.href = found[primaryKey].browser_download_url;
-      });
-      var name = release.name || release.tag_name;
-      document.querySelectorAll("[data-version]").forEach(function (el) { el.textContent = name; });
-      document.querySelectorAll("[data-version-num]").forEach(function (el) { el.textContent = release.tag_name; });
+  fetch("https://api.github.com/repos/offprism/launcher/releases/latest")
+    .then(function (response) {
+      if (!response.ok) throw new Error("Release unavailable");
+      return response.json();
     })
-    .catch(function () {
-      document.querySelectorAll("[data-asset]").forEach(function (el) {
-        if (el.getAttribute("href") === "#") el.href = FALLBACK;
+    .then(function (release) {
+      var assets = release.assets || [];
+      links.forEach(function (link) {
+        var pattern = patterns[link.dataset.asset];
+        var file = assets.find(function (asset) { return pattern.test(asset.name); });
+        if (!file) {
+          link.href = release.html_url;
+          link.title = "Check available files on GitHub";
+          return;
+        }
+        link.href = file.browser_download_url;
+        link.title = file.name + " (" + (file.size / 1048576).toFixed(1) + " MiB)";
       });
-    });
+      var version = document.querySelector("[data-version]");
+      if (version) {
+        version.href = release.html_url;
+        version.textContent = release.name || release.tag_name;
+      }
+    })
+    .catch(function () { /* Keep the bundled release links. */ });
 })();
