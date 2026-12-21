@@ -2,13 +2,21 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://offprism.github.io/</id>
     <title>OffPrism</title>
-    <updated>2026-10-15T07:46:20Z</updated>
+    <updated>2026-12-21T12:39:41Z</updated>
     <link rel="self" href="https://offprism.github.io/feed/feed.xml"/>
     <link rel="alternate" href="https://offprism.github.io/news/"/>
     <subtitle>OffPrism launcher news</subtitle>
     <logo>https://offprism.github.io/assets/logo.png</logo>
     <rights>GPL-3.0</rights>
     <author><name>OffPrism</name></author>
+    <entry>
+        <title>OffPrism Piano v1.1.0 is out</title>
+        <id>https://offprism.github.io/news/release-1.1.0/</id>
+        <link href="https://offprism.github.io/news/release-1.1.0/"/>
+        <updated>2026-12-21T12:39:41Z</updated>
+        <summary>Five new themes for OffPrism.</summary>
+        <content type="html"><![CDATA[<p>Preview <a href="https://offprism.github.io/themes/">Onyx, Slate, Pine, Ember and Paper</a> and choose a theme in Settings → Appearance.</p>]]></content>
+    </entry>
     <entry>
         <title>OffPrism Piano v1.0.2 is out</title>
         <id>https://offprism.github.io/news/release-1.0.2/</id>
