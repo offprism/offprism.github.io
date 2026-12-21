@@ -18,6 +18,33 @@
     if (!header.contains(event.relatedTarget)) closeMenu();
   });
 
+  var picker = document.querySelector(".theme-picker");
+  if (picker) {
+    var choices = Array.from(picker.querySelectorAll("a"));
+    var preview = document.querySelector(".theme-layout .preview");
+    var caption = document.querySelector(".theme-layout figcaption");
+    function showTheme() {
+      var active = choices.find(function (item) {
+        return location.hash === "#" + item.dataset.theme;
+      }) || choices[0];
+      choices.forEach(function (item) { item.removeAttribute("aria-current"); });
+      active.setAttribute("aria-current", "true");
+      var label = active.textContent.trim();
+      preview.href = active.dataset.image;
+      preview.firstElementChild.src = active.dataset.image;
+      preview.firstElementChild.alt = "OffPrism with the " + label + " theme";
+      caption.querySelector("strong").textContent = label;
+      caption.querySelector("span").textContent = active.dataset.description;
+    }
+    choices.forEach(function (item) {
+      item.dataset.image = item.href;
+      item.href = "#" + item.dataset.theme;
+    });
+    window.addEventListener("hashchange", showTheme);
+    showTheme();
+  }
+
+
   var topics = document.querySelector(".topics");
   if (topics) {
     var cards = Array.from(document.querySelectorAll(".news-card"));
