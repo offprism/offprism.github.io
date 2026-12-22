@@ -2,7 +2,13 @@
 <!-- nav: themes -->
 <div class="news-page container">
   <section class="news-panel theme-gallery">
-    <h1>Themes</h1>
+    <div class="studio-heading">
+      <h1>Themes</h1>
+      <div class="studio-actions">
+        <a class="btn btn-secondary" href="#community">Community</a>
+        <a class="btn btn-primary" href="/themes/editor/">Create a theme</a>
+      </div>
+    </div>
     <p>Choose a preview below. In OffPrism, open <strong>Settings → Appearance → Theme</strong> to apply it.</p>
     <div class="theme-layout">
       <nav class="theme-picker" aria-label="Theme previews">
@@ -45,4 +51,16 @@
     </div>
     <p class="theme-note">Onyx, Slate, Pine, Ember and Paper require Piano 1.1.0 or later.</p>
   </section>
+  <section id="community" class="news-panel">
+    <div class="studio-heading">
+      <h2>Community themes</h2>
+      <a href="/themes/editor/">Open editor ↗</a>
+    </div>
+    <p>Open a palette to preview it, adjust the colors or download it for OffPrism.</p>
+    <div id="shared-themes"></div>
+    <div id="gallery-status" role="status">Loading themes…</div>
+    <button class="btn btn-secondary" id="more-themes" hidden>Load more</button>
+    <a class="issue-list" href="https://github.com/offprism/offprism.github.io/issues">View submissions on GitHub ↗</a>
+  </section>
 </div>
+<script src="/assets/palettes.js" defer></script>

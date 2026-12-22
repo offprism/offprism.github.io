@@ -1,0 +1,70 @@
+<!-- title: Theme editor — OffPrism -->
+<!-- nav: themes -->
+<div class="news-page container studio">
+  <section class="news-panel">
+    <div class="studio-heading">
+      <h1>Theme editor</h1>
+      <a href="/themes/#community">Community themes ↗</a>
+    </div>
+    <noscript>Enable JavaScript to edit and export a theme.</noscript>
+    <div class="studio-grid">
+      <div class="studio-controls">
+        <label for="palette-name">Theme name</label>
+        <input id="palette-name" maxlength="40" value="Midnight" autocomplete="off">
+        <div class="studio-heading">
+          <label for="palette-base">Start from</label>
+          <button type="button" class="text-action" id="reset-theme">Reset</button>
+        </div>
+        <select id="palette-base"></select>
+        <div id="palette-fields"></div>
+        <button type="button" id="read-theme" class="text-action">Import theme.json</button>
+        <input type="file" id="palette-file" accept=".json,application/json" hidden>
+      </div>
+      <div class="studio-result">
+        <div class="launcher-sample" aria-label="Launcher color preview">
+          <div class="sample-top"><b>＋ Add Instance</b><span>Folders</span><span>Settings</span><span>Accounts ▾</span></div>
+          <div class="sample-mid">
+            <div class="sample-instances">
+              <div class="sample-group">⌄ &nbsp; Minecraft</div>
+              <div class="sample-row">
+                <div><i class="block-grass"></i><span>Vanilla</span></div>
+                <div><i class="block-fabric"></i><span>Fabric</span></div>
+                <div><i class="block-ore"></i><span>Forge</span></div>
+              </div>
+              <div class="sample-group">⌄ &nbsp; Worlds</div>
+              <div class="sample-row">
+                <div><i class="block-gold"></i><span>Creative</span></div>
+                <div><i class="block-tnt">TNT</i><span>Hardcore</span></div>
+              </div>
+            </div>
+            <div class="sample-side"><i class="block-grass"></i>Vanilla<b>▶ &nbsp;Launch</b><span>Edit</span><span>Folder</span><span>Export</span></div>
+          </div>
+          <div class="sample-bottom">Minecraft 1.21.11 <span>More news</span></div>
+        </div>
+        <div class="studio-heading sample-caption"><strong id="preview-name">Midnight</strong><span>Color preview</span></div>
+        <div id="contrast"></div>
+        <div class="studio-actions">
+          <button class="btn btn-primary" id="save-theme">Download JSON</button>
+          <button class="btn btn-secondary" id="copy-theme">Copy link</button>
+          <button class="btn btn-secondary" id="publish-theme">Publish…</button>
+        </div>
+        <div role="status" id="editor-status"></div>
+        <input id="manual-link" aria-label="Theme link" readonly hidden>
+      </div>
+    </div>
+    <details class="studio-help">
+      <summary>How to install a theme in OffPrism</summary>
+      <p>Download <strong>theme.json</strong>. Under <strong>Settings → Appearance</strong>, click <strong>Open Folder</strong> next to Theme. Create a new folder for your theme and put the file inside it. Make sure the filename is exactly <strong>theme.json</strong>. Click <strong>Reload All</strong> and select your theme.</p>
+    </details>
+  </section>
+  <dialog id="publish-dialog" aria-labelledby="publish-title">
+    <h2 id="publish-title">Publish to Community</h2>
+    <p>GitHub will open a prefilled issue. Submit it to share your theme name, colors and GitHub username publicly. Keep the title and link intact so the gallery can read them.</p>
+    <p>Close the issue to remove the theme from the gallery. The issue stays public.</p>
+    <div class="studio-actions">
+      <button class="btn btn-secondary" id="cancel-share">Cancel</button>
+      <a class="btn btn-primary" id="submit-theme" target="_blank" rel="noopener noreferrer">Continue to GitHub ↗</a>
+    </div>
+  </dialog>
+</div>
+<script src="/assets/palettes.js" defer></script>
